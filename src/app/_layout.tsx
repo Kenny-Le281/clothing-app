@@ -3,6 +3,11 @@ import { useColorScheme } from 'react-native';
 
 import { useSession } from '@/hooks/use-session';
 
+// Keeps the closet underneath, so there's a way back when the app opens on another screen.
+export const unstable_settings = {
+  anchor: 'index',
+};
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const { session, isLoading } = useSession();
@@ -20,6 +25,11 @@ export default function RootLayout() {
           <Stack.Screen
             name="add-clothing"
             options={{ title: 'Add clothing', presentation: 'modal' }}
+          />
+          <Stack.Screen name="item/[id]" options={{ title: 'Details' }} />
+          <Stack.Screen
+            name="item/[id]/edit"
+            options={{ title: 'Edit details', presentation: 'modal' }}
           />
         </Stack.Protected>
 

@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useState, type ReactElement } from 'react';
-import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
@@ -52,21 +53,28 @@ function ClothingTile({ item }: { item: ClothingItem }) {
   const theme = useTheme();
 
   return (
-    <View style={[styles.tile, { backgroundColor: theme.backgroundElement }]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={describe(item)}
+      onPress={() => router.push({ pathname: '/item/[id]', params: { id: item.id } })}
+      style={({ pressed }) => [
+        styles.tile,
+        { backgroundColor: theme.backgroundElement },
+        pressed && styles.pressed,
+      ]}>
       {item.imageUrl ? (
         <Image
           // The link changes on every load, so cache the photo by its path instead.
           source={{ uri: item.imageUrl, cacheKey: item.imagePath }}
           style={styles.photo}
           contentFit="cover"
-          accessibilityLabel={describe(item)}
         />
       ) : (
         <ThemedText type="small" themeColor="textSecondary">
           Photo missing
         </ThemedText>
       )}
-    </View>
+    </Pressable>
   );
 }
 
@@ -91,6 +99,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.7,
   },
   photo: {
     width: '100%',

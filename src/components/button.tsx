@@ -7,10 +7,17 @@ type ButtonProps = {
   title: string;
   onPress: () => void;
   isLoading?: boolean;
+  variant?: 'primary' | 'secondary' | 'danger';
 };
 
-export function Button({ title, onPress, isLoading = false }: ButtonProps) {
+export function Button({ title, onPress, isLoading = false, variant = 'primary' }: ButtonProps) {
   const theme = useTheme();
+  const backgroundColor = {
+    primary: theme.text,
+    secondary: theme.backgroundElement,
+    danger: theme.danger,
+  }[variant];
+  const textColor = variant === 'secondary' ? 'text' : 'background';
 
   return (
     <Pressable
@@ -21,13 +28,13 @@ export function Button({ title, onPress, isLoading = false }: ButtonProps) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: theme.text },
+        { backgroundColor },
         (pressed || isLoading) && styles.dimmed,
       ]}>
       {isLoading ? (
-        <ActivityIndicator color={theme.background} />
+        <ActivityIndicator color={theme[textColor]} />
       ) : (
-        <ThemedText themeColor="background" style={styles.title}>
+        <ThemedText themeColor={textColor} style={styles.title}>
           {title}
         </ThemedText>
       )}
