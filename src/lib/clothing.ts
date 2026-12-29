@@ -58,3 +58,48 @@ export async function addClothingItem(photo: Photo, details: ClothingDetails) {
     throw new Error(`Could not save the item: ${insertError.message}`, { cause: insertError });
   }
 }
+
+/** How long photo links work, in seconds. The closet gets new ones each time it opens. */
+const PHOTO_LINK_LIFETIME = 60 * 60;
+
+export type ClothingItem = {
+  id: string;
+  imagePath: string;
+  /** A temporary link to the photo, or null if the photo couldn't be found. */
+  imageUrl: string | null;
+  category: Category;
+  type: string | null;
+  fit: string | null;
+  colors: string[];
+};
+
+/** Gets the signed-in user's clothes, newest first. The table's policies hide everyone else's. */
+export async function getClothingItems(): Promise<ClothingItem[]> {
+  const { data: rows, error } = await supabase
+    .from('clothing_items')
+    .select('id, image_path, category, type, fit, colors')
+    .order('created_at', { ascending: false });
+  if (error) {
+    throw new Error(`Could not load your closet: ${error.message}`, { cause: error });
+  }
+  if (rows.length === 0) return [];
+
+  // The bucket is private, so ask for a temporary link to every photo in one request.
+  const { data: links, error: linkError } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(
+    rows.map((row) => row.image_path),
+    PHOTO_LINK_LIFETIME,
+  );
+  if (linkError) throw linkError;
+
+  const urlByPath = new Map(links.map((link) => [link.path, link.signedUrl]));
+
+  return rows.map((row) => ({
+    id: row.id,
+    imagePath: row.image_path,
+    imageUrl: urlByPath.get(row.image_path) || null,
+    category: row.category,
+    type: row.type,
+    fit: row.fit,
+    colors: row.colors,
+  }));
+}
