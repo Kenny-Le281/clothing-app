@@ -17,6 +17,10 @@ export default function RootLayout() {
       <Stack>
         <Stack.Protected guard={isSignedIn}>
           <Stack.Screen name="index" options={{ title: 'Closet' }} />
+          <Stack.Screen
+            name="add-clothing"
+            options={{ title: 'Add clothing', presentation: 'modal' }}
+          />
         </Stack.Protected>
 
         <Stack.Protected guard={!isSignedIn}>

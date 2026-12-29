@@ -1,7 +1,8 @@
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { HeaderButton } from '@/components/header-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -40,6 +41,10 @@ export default function ClosetScreen() {
       )}
 
       <ThemedText themeColor="textSecondary">Your closet will show up here.</ThemedText>
+
+      <View style={styles.action}>
+        <Button title="Add clothing" onPress={() => router.push('/add-clothing')} />
+      </View>
     </ThemedView>
   );
 }
@@ -51,5 +56,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: Spacing.four,
     gap: Spacing.three,
+  },
+  action: {
+    width: '100%',
+    maxWidth: 440,
   },
 });
