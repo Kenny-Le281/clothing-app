@@ -5,7 +5,7 @@ import { useSession } from '@/hooks/use-session';
 
 // Keeps the closet underneath, so there's a way back when the app opens on another screen.
 export const unstable_settings = {
-  anchor: 'index',
+  anchor: '(tabs)',
 };
 
 export default function RootLayout() {
@@ -21,7 +21,7 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Protected guard={isSignedIn}>
-          <Stack.Screen name="index" options={{ title: 'Closet' }} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
             name="add-clothing"
             options={{ title: 'Add clothing', presentation: 'modal' }}
@@ -30,6 +30,15 @@ export default function RootLayout() {
           <Stack.Screen
             name="item/[id]/edit"
             options={{ title: 'Edit details', presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="create-outfit"
+            options={{ title: 'Create outfit', presentation: 'modal' }}
+          />
+          <Stack.Screen name="outfit/[id]" options={{ title: 'Outfit' }} />
+          <Stack.Screen
+            name="outfit/[id]/edit"
+            options={{ title: 'Edit outfit', presentation: 'modal' }}
           />
         </Stack.Protected>
 
