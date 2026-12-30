@@ -94,7 +94,8 @@ export default function ItemScreen() {
           {isConfirming ? (
             <View style={styles.confirm}>
               <ThemedText style={styles.centered}>
-                Delete this item? This can&apos;t be undone.
+                Delete this item? It will also be removed from your outfits. This can&apos;t be
+                undone.
               </ThemedText>
               <Button
                 title="Yes, delete it"

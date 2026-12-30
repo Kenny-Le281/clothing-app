@@ -7,12 +7,18 @@ import { useTheme } from '@/hooks/use-theme';
 
 type ItemStatusProps = {
   isMissing: boolean;
+  missingMessage?: string;
   error: string;
   onRetry: () => void;
 };
 
-/** What to show while there's no item yet: a spinner, an error, or "not found". */
-export function ItemStatus({ isMissing, error, onRetry }: ItemStatusProps) {
+/** What to show while there's nothing to display yet: a spinner, an error, or "not found". */
+export function ItemStatus({
+  isMissing,
+  missingMessage = 'This item is no longer in your closet.',
+  error,
+  onRetry,
+}: ItemStatusProps) {
   const theme = useTheme();
 
   return (
@@ -26,7 +32,7 @@ export function ItemStatus({ isMissing, error, onRetry }: ItemStatusProps) {
         </>
       ) : isMissing ? (
         <ThemedText themeColor="textSecondary" style={styles.text}>
-          This item is no longer in your closet.
+          {missingMessage}
         </ThemedText>
       ) : (
         <ActivityIndicator color={theme.text} />

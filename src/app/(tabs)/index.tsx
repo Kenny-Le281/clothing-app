@@ -1,7 +1,6 @@
-import { router, Stack } from 'expo-router';
+import { router, Tabs } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { ClosetGrid } from '@/components/closet-grid';
@@ -65,12 +64,19 @@ export default function ClosetScreen() {
       );
     }
 
-    return <ClosetGrid items={items} onRefresh={refresh} header={errorMessage} />;
+    return (
+      <ClosetGrid
+        items={items}
+        onPressItem={(item) => router.push({ pathname: '/item/[id]', params: { id: item.id } })}
+        onRefresh={refresh}
+        header={errorMessage}
+      />
+    );
   }
 
   return (
     <ThemedView style={styles.screen}>
-      <Stack.Screen
+      <Tabs.Screen
         options={{
           headerRight: () => (
             <HeaderButton title="Sign out" onPress={handleSignOut} disabled={isSigningOut} />
@@ -78,13 +84,11 @@ export default function ClosetScreen() {
         }}
       />
 
-      <SafeAreaView edges={['bottom']} style={styles.screen}>
-        <View style={styles.screen}>{renderCloset()}</View>
+      <View style={styles.screen}>{renderCloset()}</View>
 
-        <View style={styles.footer}>
-          <Button title="Add clothing" onPress={() => router.push('/add-clothing')} />
-        </View>
-      </SafeAreaView>
+      <View style={styles.footer}>
+        <Button title="Add clothing" onPress={() => router.push('/add-clothing')} />
+      </View>
     </ThemedView>
   );
 }

@@ -73,12 +73,12 @@ export type ClothingItem = {
   colors: string[];
 };
 
-const ITEM_COLUMNS = 'id, image_path, category, type, fit, colors';
+export const ITEM_COLUMNS = 'id, image_path, category, type, fit, colors';
 
-type ClothingRow = ClothingDetails & { id: string; image_path: string };
+export type ClothingRow = ClothingDetails & { id: string; image_path: string };
 
 /** Turns database rows into items by adding a temporary link to each photo. */
-async function addPhotoLinks(rows: ClothingRow[]): Promise<ClothingItem[]> {
+export async function addPhotoLinks(rows: ClothingRow[]): Promise<ClothingItem[]> {
   if (rows.length === 0) return [];
 
   // The bucket is private, so ask for a temporary link to every photo in one request.
@@ -147,4 +147,9 @@ export async function deleteClothingItem(item: ClothingItem) {
 
   // If this fails, the item is still gone. All that's left is an unused photo.
   await supabase.storage.from(PHOTO_BUCKET).remove([item.imagePath]);
+}
+
+/** A short description for screen readers, such as "navy tee". */
+export function describeItem(item: ClothingItem) {
+  return [item.colors[0], item.type ?? item.category].filter(Boolean).join(' ');
 }
